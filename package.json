@@ -6,16 +6,10 @@
     "access": "public"
   },
   "type": "module",
-  "sideEffects": false,
-  "main": "dist/plugins.cjs",
-  "module": "dist/plugins.js",
-  "types": "./dist/plugins.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    ".": {
-      "types": "./dist/plugins.d.ts",
-      "import": "./dist/plugins.js",
-      "require": "./dist/plugins.cjs"
-    },
     "./heat": {
       "types": "./dist/leaflet.heat/index.d.ts",
       "import": "./dist/leaflet.heat/index.js",
@@ -31,9 +25,7 @@
       "import": "./dist/leaflet.markercluster/index.js",
       "require": "./dist/leaflet.markercluster/index.cjs"
     },
-    "./markercluster/style.css": "./dist/vue-leaflet-plugins.css",
-    "./dist/vue-leaflet-plugins.css": "./dist/vue-leaflet-plugins.css",
-    "./style.css": "./dist/vue-leaflet-plugins.css"
+    "./markercluster/style.css": "./dist/leaflet.markercluster/style.css"
   },
   "files": [
     "dist/",

@@ -1,7 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 import 'leaflet/dist/leaflet.css'
-import '../../../dist/vue-leaflet-plugins.css'
+import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
 
 /** @type {import('vitepress').Theme} */
 export default {

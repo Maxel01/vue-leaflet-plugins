@@ -9,8 +9,6 @@ import {
     type MarkerClusterGroupEmits
 } from './markerClusterGroup'
 
-import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
-
 /**
  * > Provides Beautiful Animated Marker Clustering functionality for Leaflet, a JS library for interactive maps.
  * @demo marker-cluster-group {7-21,31-37}

@@ -9,19 +9,14 @@ title: Usage
 
 ## Importing Plugins
 
-It is recommended to import each plugin from its dedicated subpath export so your bundler and TypeScript only pull in the plugin and types you use (without needing optional peer dependencies for other plugins):
+Import each plugin from its dedicated subpath export so your bundler and TypeScript only pull in the plugin, types, and optional peer dependencies you use:
 
 ```ts
 import { LHeatLayer } from '@maxel01/vue-leaflet-plugins/heat'
 import { LHotline } from '@maxel01/vue-leaflet-plugins/hotline'
 import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins/markercluster'
+// Optional default theme (omit if you provide your own custom styles)
 import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
-```
-
-Root barrel imports remain supported for backwards compatibility when the optional peer dependencies are installed:
-
-```ts
-import { LHotline } from '@maxel01/vue-leaflet-plugins'
 ```
 
 ## Basic Example

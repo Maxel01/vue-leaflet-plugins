@@ -55,7 +55,7 @@ Only install the optional peer dependencies for the plugins you use:
 | --- | --- | --- | --- | --- |
 | Leaflet.Heat | `@maxel01/vue-leaflet-plugins/heat` | `LHeatLayer` | `leaflet.heat`, `simpleheat` | None |
 | Leaflet.Hotline | `@maxel01/vue-leaflet-plugins/hotline` | `LHotline` | None | None |
-| Leaflet.MarkerCluster | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` |
+| Leaflet.MarkerCluster | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` (optional default theme) |
 
 ---
 
@@ -63,7 +63,7 @@ Only install the optional peer dependencies for the plugins you use:
 
 See the [vue-leaflet-plugins-docs](https://maxel01.github.io/vue-leaflet-plugins/) for detailed examples.
 
-> 💡 **Recommended:** Import each component from its per-plugin subpath (`/heat`, `/hotline`, `/markercluster`) so bundlers and TypeScript only load the plugin and types you actually use — without requiring optional peer dependencies for other plugins. Root barrel imports (`import { LHotline } from '@maxel01/vue-leaflet-plugins'`) remain supported for backwards compatibility when the optional peer dependencies are installed.
+> 💡 Import each component from its per-plugin subpath (`/heat`, `/hotline`, `/markercluster`) so bundlers and TypeScript only load the plugin, types, and optional peer dependencies you actually use. Plugin stylesheets (such as `@maxel01/vue-leaflet-plugins/markercluster/style.css` for the optional default theme) are also exported separately per plugin — skip importing them if you provide your own custom styles.
 
 Here’s a quick start using the **Hotline plugin**:
 

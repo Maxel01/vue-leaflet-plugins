@@ -15,23 +15,20 @@ interface PackageExportConditions {
 }
 
 interface PackageJson {
+    sideEffects?: boolean | string[]
     exports: Record<string, string | PackageExportConditions>
 }
 
 const pkg = JSON.parse(readFileSync(path.join(rootDir, 'package.json'), 'utf8')) as PackageJson
 
 const expectedJsExports: Record<string, string[]> = {
-    '.': ['LHeatLayer', 'LHotline', 'LMarkerClusterGroup'],
     './heat': ['LHeatLayer'],
     './hotline': ['LHotline'],
     './markercluster': ['LMarkerClusterGroup']
 }
 
-const expectedCssExports = [
-    './markercluster/style.css',
-    './style.css',
-    './dist/vue-leaflet-plugins.css'
-]
+const expectedCssExports = ['./markercluster/style.css']
+const removedExports = ['.', './style.css', './dist/vue-leaflet-plugins.css']
 
 function collectLocalDtsDependencies(entryFile: string, visited = new Set<string>()): string[] {
     const resolved = path.resolve(entryFile)
@@ -63,7 +60,7 @@ function listFiles(dir: string): string[] {
 
 describe('package exports and build output', () => {
     beforeAll(async () => {
-        if (!existsSync(path.join(distDir, 'plugins.js'))) {
+        if (!existsSync(path.join(distDir, 'leaflet.hotline/index.js'))) {
             await build({
                 root: rootDir,
                 logLevel: 'silent'
@@ -71,7 +68,13 @@ describe('package exports and build output', () => {
         }
     }, 30_000)
 
-    it('declares all expected JS and CSS subpath exports in package.json', () => {
+    it('declares only per-plugin JS and CSS subpath exports and marks CSS sideEffects', () => {
+        expect(pkg.sideEffects).toEqual(['**/*.css'])
+
+        for (const removed of removedExports) {
+            expect(Object.keys(pkg.exports)).not.toContain(removed)
+        }
+
         for (const subpath of Object.keys(expectedJsExports)) {
             expect(pkg.exports).toHaveProperty(subpath)
             const entry = pkg.exports[subpath]
@@ -184,7 +187,6 @@ describe('package exports and build output', () => {
         expect(clusterCjs).toContain('require("leaflet.markercluster")')
 
         const allJsFiles = [
-            path.join(distDir, 'plugins.js'),
             ...listFiles(path.join(distDir, 'leaflet.heat')),
             ...listFiles(path.join(distDir, 'leaflet.hotline')),
             ...listFiles(path.join(distDir, 'leaflet.markercluster'))
@@ -196,8 +198,22 @@ describe('package exports and build output', () => {
         expect(allEsm).not.toContain('__vite-optional-peer-dep')
     })
 
-    it('emits markercluster styles in dist/vue-leaflet-plugins.css', () => {
-        const css = readFileSync(path.join(distDir, 'vue-leaflet-plugins.css'), 'utf8')
+    it('emits isolated markercluster CSS and omits removed barrel/combined bundle artifacts', () => {
+        const css = readFileSync(path.join(distDir, 'leaflet.markercluster/style.css'), 'utf8')
         expect(css).toContain('.marker-cluster')
+
+        for (const removedArtifact of [
+            'plugins.js',
+            'plugins.cjs',
+            'plugins.d.ts',
+            'vue-leaflet-plugins.css',
+            'leaflet.markercluster/style.js',
+            'leaflet.markercluster/style.cjs'
+        ]) {
+            expect(
+                existsSync(path.join(distDir, removedArtifact)),
+                `Expected ${removedArtifact} not to exist`
+            ).toBe(false)
+        }
     })
 })

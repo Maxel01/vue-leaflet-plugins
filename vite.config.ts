@@ -14,9 +14,9 @@ export default defineConfig({
         postcss: {}
     },
     build: {
+        cssCodeSplit: true,
         lib: {
             entry: {
-                plugins: fileURLToPath(new URL('./src/plugins.ts', import.meta.url)),
                 'leaflet.heat/index': fileURLToPath(
                     new URL('./src/leaflet.heat/index.ts', import.meta.url)
                 ),
@@ -25,6 +25,9 @@ export default defineConfig({
                 ),
                 'leaflet.markercluster/index': fileURLToPath(
                     new URL('./src/leaflet.markercluster/index.ts', import.meta.url)
+                ),
+                'leaflet.markercluster/style': fileURLToPath(
+                    new URL('./src/leaflet.markercluster/style.css', import.meta.url)
                 )
             },
             formats: ['es', 'cjs'],
