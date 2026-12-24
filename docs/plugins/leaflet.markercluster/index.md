@@ -13,14 +13,17 @@ Install the optional peer dependency for this plugin:
 pnpm add leaflet.markercluster
 ```
 
-Import the component and stylesheet from the dedicated subpath:
+Import the component from the dedicated subpath:
 
 ```ts
 import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins/markercluster'
-import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
 ```
 
-The combined stylesheets `@maxel01/vue-leaflet-plugins/style.css` and `@maxel01/vue-leaflet-plugins/dist/vue-leaflet-plugins.css` remain supported as well.
+To use the **optional default theme**, also import its stylesheet (skip this if you provide your own custom cluster theme):
+
+```ts
+import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
+```
 :::
 
 ## 🧩 Available Components

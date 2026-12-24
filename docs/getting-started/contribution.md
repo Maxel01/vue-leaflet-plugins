@@ -33,16 +33,16 @@ THIS NEEDS TO BE UPDATED
 ```bash
 ├── leaflet.hotline/
 │   ├── index.ts         # Make your components available here
+│   ├── style.css        # Optional plugin-specific stylesheet
 │   └── ...              # Component files or folders    
 ├── ...                  # Other plugin folders
 ├── plugin-template
 │   ├── index.ts         # Make your components available here
 │   ├── LTemplate.vue
 │   └── template.ts       
-├── libs
-│   ├── leaflet.hotline.ts
-│   └── ...              # Place the plugin src here if not available via npm
-└── plugins.ts
+└── libs
+    ├── leaflet.hotline.ts
+    └── ...              # Place the plugin src here if not available via npm
 ```
 
 ## 🛠️ Creating a New Plugin
@@ -62,14 +62,9 @@ Follow the [guide](https://maxel01.github.io/vue-leaflet/getting-started/contrib
 
 ### 3. Register the Component
 
-Place all your exports in `your-plugin/index.ts`. \
-In `src/plugins.ts` export your plugin so it’s available from the root barrel:
+Place all your exports in `your-plugin/index.ts` (and any optional plugin-specific styles in `your-plugin/style.css`).
 
-```ts
-export * from "./your-plugin";
-```
-
-Add a dedicated subpath entry in `vite.config.ts` (`build.lib.entry`) and a matching entry in `package.json` (`exports`) with `"types"`, `"import"`, and `"require"` (with `"types"` listed first) so consumers can import your plugin without pulling in optional peer dependencies from other plugins.
+Add a dedicated subpath entry in `vite.config.ts` (`build.lib.entry`) and a matching entry in `package.json` (`exports`) with `"types"`, `"import"`, and `"require"` (with `"types"` listed first) — plus `./<subpath>/style.css` if the plugin ships CSS — so consumers only load the plugin and optional styles they actually use.
 
 ### 4. Add a Playground Example
 

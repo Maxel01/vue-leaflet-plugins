@@ -10,10 +10,10 @@ Props and events can be verified by looking at the [plugin components](https://g
 
 # 🔌 Plugins
 
-The module provides the following plugins. Using the dedicated subpath exports is recommended so only the plugin and its types are loaded; root barrel imports (`@maxel01/vue-leaflet-plugins`) remain supported for backwards compatibility.
+The module provides the following plugins. Each plugin is imported from its dedicated subpath export so only the plugin, its types, and its optional styles are loaded.
 
 | Plugin | Subpath Export | Component | Optional Peer Dependencies | CSS |
 | --- | --- | --- | --- | --- |
 | [`Leaflet.Heat`](/plugins/leaflet.heat/) | `@maxel01/vue-leaflet-plugins/heat` | `LHeatLayer` | `leaflet.heat`, `simpleheat` | None |
 | [`Leaflet.Hotline`](/plugins/leaflet.hotline/) | `@maxel01/vue-leaflet-plugins/hotline` | `LHotline` | None | None |
-| [`Leaflet.MarkerCluster`](/plugins/leaflet.markercluster/) | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` |
+| [`Leaflet.MarkerCluster`](/plugins/leaflet.markercluster/) | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` (optional) |

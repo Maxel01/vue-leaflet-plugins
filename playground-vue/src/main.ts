@@ -1,5 +1,6 @@
 
 import 'leaflet/dist/leaflet.css'
+import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
 
 import { createApp, defineAsyncComponent } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
