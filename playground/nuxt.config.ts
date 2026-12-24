@@ -1,12 +1,17 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import path from 'node:path'
-import { alias } from '../alias.config.ts'
+import { alias, localPluginAliases } from '../alias.config.ts'
 
 const version: 'local' | 'dist' | 'npm' = 'dist'
 const vue_leaflet_plugins = {
-    local: path.resolve(import.meta.dirname, '../src/plugins.ts'),
-    dist: '@dist/vue-leaflet-plugins',
-    npm: '@maxel01/vue-leaflet-plugins'
+    local: localPluginAliases,
+    dist: {
+        '@maxel01/vue-leaflet-plugins': '@dist/vue-leaflet-plugins',
+        ...alias
+    },
+    npm: {
+        '@maxel01/vue-leaflet-plugins': '@maxel01/vue-leaflet-plugins',
+        ...alias
+    }
 }
 
 export default defineNuxtConfig({
@@ -21,10 +26,7 @@ export default defineNuxtConfig({
     },
     vite: {
         resolve: {
-            alias: {
-                '@maxel01/vue-leaflet-plugins': vue_leaflet_plugins[version],
-                ...alias
-            }
+            alias: vue_leaflet_plugins[version]
         }
     }
 })

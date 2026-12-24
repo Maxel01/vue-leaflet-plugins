@@ -1,6 +1,5 @@
-import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
-import { alias } from '../../alias.config.ts'
+import { localPluginAliases } from '../../alias.config.ts'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -13,12 +12,7 @@ export default defineConfig({
             postcss: {}
         },
         resolve: {
-            alias: {
-                '@maxel01/vue-leaflet-plugins': fileURLToPath(
-                    new URL('../../src/plugins.ts', import.meta.url)
-                ),
-                ...alias
-            }
+            alias: localPluginAliases
         }
     },
     themeConfig: {

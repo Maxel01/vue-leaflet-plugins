@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LHeatLayer } from '@maxel01/vue-leaflet-plugins'
+import { LHeatLayer } from '@maxel01/vue-leaflet-plugins/heat'
 import { coords, altitudes } from '../../utils/leaflet.hotline/coords'
 
 const minOpacity = ref(0.05)

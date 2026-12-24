@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LMap, LMarker, LTileLayer } from '@maxel01/vue-leaflet'
-import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins'
+import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins/markercluster'
 import { LatLng, Map } from 'leaflet'
 import { ref } from 'vue'
 

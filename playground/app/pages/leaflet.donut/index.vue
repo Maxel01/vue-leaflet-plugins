@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LDonut } from '@maxel01/vue-leaflet-plugins'
+import { LDonut } from '@maxel01/vue-leaflet-plugins/donut'
 import { ref } from 'vue'
 
 const radius = ref(2000)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LHeatLayer } from '@maxel01/vue-leaflet-plugins'
+import { LHeatLayer } from '@maxel01/vue-leaflet-plugins/heat'
 import { LatLng } from 'leaflet'
 import { coords } from '../../utils/leaflet.hotline/coords'
 

@@ -63,11 +63,13 @@ Follow the [guide](https://maxel01.github.io/vue-leaflet/getting-started/contrib
 ### 3. Register the Component
 
 Place all your exports in `your-plugin/index.ts`. \
-In `src/plugins.ts` export your plugin so it’s available to users:
+In `src/plugins.ts` export your plugin so it’s available from the root barrel:
 
 ```ts
 export * from "./your-plugin";
 ```
+
+Add a dedicated subpath entry in `vite.config.ts` (`build.lib.entry`) and a matching entry in `package.json` (`exports`) with `"types"`, `"import"`, and `"require"` (with `"types"` listed first) so consumers can import your plugin without pulling in optional peer dependencies from other plugins.
 
 ### 4. Add a Playground Example
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LHotline } from '@maxel01/vue-leaflet-plugins'
+import { LHotline } from '@maxel01/vue-leaflet-plugins/hotline'
 import { coords } from '../../utils/leaflet.hotline/coords'
 
 const weight = ref(5)

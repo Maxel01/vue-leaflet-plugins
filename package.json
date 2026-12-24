@@ -16,6 +16,27 @@
       "import": "./dist/plugins.js",
       "require": "./dist/plugins.cjs"
     },
+    "./donut": {
+      "types": "./dist/leaflet.donut/index.d.ts",
+      "import": "./dist/leaflet.donut/index.js",
+      "require": "./dist/leaflet.donut/index.cjs"
+    },
+    "./heat": {
+      "types": "./dist/leaflet.heat/index.d.ts",
+      "import": "./dist/leaflet.heat/index.js",
+      "require": "./dist/leaflet.heat/index.cjs"
+    },
+    "./hotline": {
+      "types": "./dist/leaflet.hotline/index.d.ts",
+      "import": "./dist/leaflet.hotline/index.js",
+      "require": "./dist/leaflet.hotline/index.cjs"
+    },
+    "./markercluster": {
+      "types": "./dist/leaflet.markercluster/index.d.ts",
+      "import": "./dist/leaflet.markercluster/index.js",
+      "require": "./dist/leaflet.markercluster/index.cjs"
+    },
+    "./markercluster/style.css": "./dist/vue-leaflet-plugins.css",
     "./dist/vue-leaflet-plugins.css": "./dist/vue-leaflet-plugins.css",
     "./style.css": "./dist/vue-leaflet-plugins.css"
   },
