@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.8](https://github.com/Maxel01/vue-leaflet-plugins/compare/v0.0.7...v0.0.8) (2026-12-24)
+
+### ⚠ BREAKING CHANGES
+
+* **donut:** LDonut and the ./donut subpath export have been removed because Leaflet.Donut has no published npm package.
+
+### ✨ Features
+
+* **exports:** add per-plugin subpath exports ([#259](https://github.com/Maxel01/vue-leaflet-plugins/issues/259)) ([b280c7f](https://github.com/Maxel01/vue-leaflet-plugins/commit/b280c7f92464ee8c0f695f7c4202dce05f895ec0))
+
+### ♻️ Refactoring
+
+* **donut:** remove LDonut plugin ([#260](https://github.com/Maxel01/vue-leaflet-plugins/issues/260)) ([e6b0a8b](https://github.com/Maxel01/vue-leaflet-plugins/commit/e6b0a8bbf231ff05d0ac9a56a30e6dd90bdb43f1))
+
 ## [0.0.7](https://github.com/Maxel01/vue-leaflet-plugins/compare/v0.0.6...v0.0.7) (2026-11-08)
 
 ### ✨ Features
