@@ -27,7 +27,6 @@ Built with the Composition API, SSR-compatible, and designed to integrate seamle
 
 The following plugins are currently wrapped and ready for use:
 
-☑️ [Leaflet.Donut](https://github.com/Falke-Design/L.Donut) (draw donuts) \
 ☑️ [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) (heatmap layer) \
 ☑️ [Leaflet.hotline](https://github.com/iosphere/Leaflet.hotline) (heatmap-style polylines) \
 ☑️ [Leaflet.MarkerCluster](https://github.com/Leaflet/Leaflet.markercluster) (animated marker clustering)
@@ -54,7 +53,6 @@ Only install the optional peer dependencies for the plugins you use:
 
 | Plugin | Subpath Export | Component | Optional Peer Dependencies | CSS Import |
 | --- | --- | --- | --- | --- |
-| Leaflet.Donut | `@maxel01/vue-leaflet-plugins/donut` | `LDonut` | None | None |
 | Leaflet.Heat | `@maxel01/vue-leaflet-plugins/heat` | `LHeatLayer` | `leaflet.heat`, `simpleheat` | None |
 | Leaflet.Hotline | `@maxel01/vue-leaflet-plugins/hotline` | `LHotline` | None | None |
 | Leaflet.MarkerCluster | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` |
@@ -65,7 +63,7 @@ Only install the optional peer dependencies for the plugins you use:
 
 See the [vue-leaflet-plugins-docs](https://maxel01.github.io/vue-leaflet-plugins/) for detailed examples.
 
-> 💡 **Recommended:** Import each component from its per-plugin subpath (`/donut`, `/heat`, `/hotline`, `/markercluster`) so bundlers and TypeScript only load the plugin and types you actually use — without requiring optional peer dependencies for other plugins. Root barrel imports (`import { LHotline } from '@maxel01/vue-leaflet-plugins'`) remain supported for backwards compatibility when the optional peer dependencies are installed.
+> 💡 **Recommended:** Import each component from its per-plugin subpath (`/heat`, `/hotline`, `/markercluster`) so bundlers and TypeScript only load the plugin and types you actually use — without requiring optional peer dependencies for other plugins. Root barrel imports (`import { LHotline } from '@maxel01/vue-leaflet-plugins'`) remain supported for backwards compatibility when the optional peer dependencies are installed.
 
 Here’s a quick start using the **Hotline plugin**:
 

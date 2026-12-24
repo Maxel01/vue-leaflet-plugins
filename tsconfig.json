@@ -33,7 +33,6 @@
   "exclude": [
     "src/playground",
     "src/plugin-template",
-    "tests/leaflet.donut",
     "node_modules",
     "dist"
   ]

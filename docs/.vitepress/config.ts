@@ -47,10 +47,6 @@ export default defineConfig({
                         link: '/plugins/introduction'
                     },
                     {
-                        text: 'Leaflet.Donut',
-                        link: '/plugins/leaflet.donut/'
-                    },
-                    {
                         text: 'Leaflet.Heat',
                         link: '/plugins/leaflet.heat/'
                     },

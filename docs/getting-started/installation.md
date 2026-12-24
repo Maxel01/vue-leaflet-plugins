@@ -23,7 +23,6 @@ You only need to install the optional peer dependencies for the plugins you actu
 
 | Plugin | Subpath Export | Optional Peer Dependencies |
 | --- | --- | --- |
-| Leaflet.Donut | `@maxel01/vue-leaflet-plugins/donut` | None |
 | Leaflet.Heat | `@maxel01/vue-leaflet-plugins/heat` | `leaflet.heat`, `simpleheat` |
 | Leaflet.Hotline | `@maxel01/vue-leaflet-plugins/hotline` | None |
 | Leaflet.MarkerCluster | `@maxel01/vue-leaflet-plugins/markercluster` | `leaflet.markercluster` |
