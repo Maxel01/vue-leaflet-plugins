@@ -21,8 +21,7 @@ interface PackageJson {
 const pkg = JSON.parse(readFileSync(path.join(rootDir, 'package.json'), 'utf8')) as PackageJson
 
 const expectedJsExports: Record<string, string[]> = {
-    '.': ['LDonut', 'LHeatLayer', 'LHotline', 'LMarkerClusterGroup'],
-    './donut': ['LDonut'],
+    '.': ['LHeatLayer', 'LHotline', 'LMarkerClusterGroup'],
     './heat': ['LHeatLayer'],
     './hotline': ['LHotline'],
     './markercluster': ['LMarkerClusterGroup']
@@ -123,44 +122,40 @@ describe('package exports and build output', () => {
         }
     })
 
-    it('keeps hotline and donut declaration graphs free of optional peer types', () => {
+    it('keeps hotline declaration graph free of optional peer types', () => {
         const forbiddenPeers = ['leaflet.heat', 'leaflet.markercluster', 'simpleheat']
 
-        for (const subpath of ['./hotline', './donut']) {
-            const entry = pkg.exports[subpath] as PackageExportConditions
-            const entryFile = path.resolve(rootDir, entry.types!)
-            const files = collectLocalDtsDependencies(entryFile)
-            expect(files.length).toBeGreaterThan(0)
+        const entry = pkg.exports['./hotline'] as PackageExportConditions
+        const entryFile = path.resolve(rootDir, entry.types!)
+        const files = collectLocalDtsDependencies(entryFile)
+        expect(files.length).toBeGreaterThan(0)
 
-            for (const file of files) {
-                const content = readFileSync(file, 'utf8')
-                for (const peer of forbiddenPeers) {
-                    expect(
-                        content,
-                        `Expected ${path.relative(rootDir, file)} not to reference ${peer}`
-                    ).not.toContain(peer)
-                }
+        for (const file of files) {
+            const content = readFileSync(file, 'utf8')
+            for (const peer of forbiddenPeers) {
+                expect(
+                    content,
+                    `Expected ${path.relative(rootDir, file)} not to reference ${peer}`
+                ).not.toContain(peer)
             }
         }
     })
 
-    it('keeps peer dependencies externalized and isolates hotline/donut bundles from optional peers', () => {
+    it('keeps peer dependencies externalized and isolates hotline bundle from optional peers', () => {
         const forbiddenPeers = ['leaflet.heat', 'leaflet.markercluster', 'simpleheat']
 
-        for (const dirName of ['leaflet.hotline', 'leaflet.donut']) {
-            const files = listFiles(path.join(distDir, dirName)).filter(
-                (file) => file.endsWith('.js') || file.endsWith('.cjs')
-            )
-            expect(files.length).toBeGreaterThan(0)
+        const hotlineFiles = listFiles(path.join(distDir, 'leaflet.hotline')).filter(
+            (file) => file.endsWith('.js') || file.endsWith('.cjs')
+        )
+        expect(hotlineFiles.length).toBeGreaterThan(0)
 
-            for (const file of files) {
-                const content = readFileSync(file, 'utf8')
-                for (const peer of forbiddenPeers) {
-                    expect(
-                        content,
-                        `Expected ${path.relative(rootDir, file)} not to reference ${peer}`
-                    ).not.toContain(peer)
-                }
+        for (const file of hotlineFiles) {
+            const content = readFileSync(file, 'utf8')
+            for (const peer of forbiddenPeers) {
+                expect(
+                    content,
+                    `Expected ${path.relative(rootDir, file)} not to reference ${peer}`
+                ).not.toContain(peer)
             }
         }
 
@@ -190,7 +185,6 @@ describe('package exports and build output', () => {
 
         const allJsFiles = [
             path.join(distDir, 'plugins.js'),
-            ...listFiles(path.join(distDir, 'leaflet.donut')),
             ...listFiles(path.join(distDir, 'leaflet.heat')),
             ...listFiles(path.join(distDir, 'leaflet.hotline')),
             ...listFiles(path.join(distDir, 'leaflet.markercluster'))

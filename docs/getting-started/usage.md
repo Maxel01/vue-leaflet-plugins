@@ -12,7 +12,6 @@ title: Usage
 It is recommended to import each plugin from its dedicated subpath export so your bundler and TypeScript only pull in the plugin and types you use (without needing optional peer dependencies for other plugins):
 
 ```ts
-import { LDonut } from '@maxel01/vue-leaflet-plugins/donut'
 import { LHeatLayer } from '@maxel01/vue-leaflet-plugins/heat'
 import { LHotline } from '@maxel01/vue-leaflet-plugins/hotline'
 import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins/markercluster'

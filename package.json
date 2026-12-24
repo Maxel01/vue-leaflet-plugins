@@ -16,11 +16,6 @@
       "import": "./dist/plugins.js",
       "require": "./dist/plugins.cjs"
     },
-    "./donut": {
-      "types": "./dist/leaflet.donut/index.d.ts",
-      "import": "./dist/leaflet.donut/index.js",
-      "require": "./dist/leaflet.donut/index.cjs"
-    },
     "./heat": {
       "types": "./dist/leaflet.heat/index.d.ts",
       "import": "./dist/leaflet.heat/index.js",

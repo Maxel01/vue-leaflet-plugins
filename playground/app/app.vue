@@ -5,8 +5,6 @@
     <div class="main-wrapper">
         <div class="menu">
             <NuxtLink to="/">Home</NuxtLink>
-            <NuxtLink to="/leaflet.donut">Leaflet.Donut</NuxtLink>
-            <NuxtLink to="/leaflet.donut/donut">LDonut</NuxtLink>
             <NuxtLink to="/leaflet.heat">Leaflet.Heat</NuxtLink>
             <NuxtLink to="/leaflet.heat/heat-layer">LHeatLayer</NuxtLink>
             <NuxtLink to="/leaflet.hotline">Leaflet.Hotline</NuxtLink>

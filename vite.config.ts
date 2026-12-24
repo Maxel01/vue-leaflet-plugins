@@ -17,9 +17,6 @@ export default defineConfig({
         lib: {
             entry: {
                 plugins: fileURLToPath(new URL('./src/plugins.ts', import.meta.url)),
-                'leaflet.donut/index': fileURLToPath(
-                    new URL('./src/leaflet.donut/index.ts', import.meta.url)
-                ),
                 'leaflet.heat/index': fileURLToPath(
                     new URL('./src/leaflet.heat/index.ts', import.meta.url)
                 ),
@@ -49,12 +46,7 @@ export default defineConfig({
     },
     test: {
         environment: 'jsdom',
-        exclude: [
-            ...configDefaults.exclude,
-            'e2e/**',
-            'node_modules',
-            'tests/leaflet.donut/**' /*, 'tests/exports/**' */
-        ],
+        exclude: [...configDefaults.exclude, 'e2e/**', 'node_modules' /*, 'tests/exports/**' */],
         root: fileURLToPath(new URL('./', import.meta.url)),
         coverage: {
             provider: 'v8',
