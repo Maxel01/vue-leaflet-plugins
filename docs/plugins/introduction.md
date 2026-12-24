@@ -10,9 +10,11 @@ Props and events can be verified by looking at the [plugin components](https://g
 
 # 🔌 Plugins
 
-The module provides the following plugins:
+The module provides the following plugins. Using the dedicated subpath exports is recommended so only the plugin and its types are loaded; root barrel imports (`@maxel01/vue-leaflet-plugins`) remain supported for backwards compatibility.
 
-- [`Leaflet.Donut`](/plugins/leaflet.donut/)
-- [`Leaflet.Heat`](/plugins/leaflet.heat/)
-- [`Leaflet.Hotline`](/plugins/leaflet.hotline/)
-- [`Leaflet.MarkerCluster`](/plugins/leaflet.markercluster/)
+| Plugin | Subpath Export | Component | Optional Peer Dependencies | CSS |
+| --- | --- | --- | --- | --- |
+| [`Leaflet.Donut`](/plugins/leaflet.donut/) | `@maxel01/vue-leaflet-plugins/donut` | `LDonut` | None | None |
+| [`Leaflet.Heat`](/plugins/leaflet.heat/) | `@maxel01/vue-leaflet-plugins/heat` | `LHeatLayer` | `leaflet.heat`, `simpleheat` | None |
+| [`Leaflet.Hotline`](/plugins/leaflet.hotline/) | `@maxel01/vue-leaflet-plugins/hotline` | `LHotline` | None | None |
+| [`Leaflet.MarkerCluster`](/plugins/leaflet.markercluster/) | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` |

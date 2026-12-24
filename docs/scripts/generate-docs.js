@@ -30,6 +30,7 @@ async function generate() {
         markdown += `# 🧩 ${doc.displayName}\n\n`
         markdown += `${doc.description}\n\n`
 
+        markdown = writeImport(name, markdown, pluginName)
         markdown = writeDemo(doc, markdown, pluginName)
         markdown = writeProps(doc, markdown)
 
@@ -67,6 +68,16 @@ async function generate() {
             `📄 Generated: ${path.relative(path.resolve(__dirname, '../../'), markdownPath)}`
         )
     }
+}
+
+function writeImport(name, markdown, pluginName) {
+    const subpath = pluginName.replace(/^leaflet\./, '')
+    const lines = [`import { ${name} } from '@maxel01/vue-leaflet-plugins/${subpath}'`]
+    if (pluginName === 'leaflet.markercluster') {
+        lines.push(`import '@maxel01/vue-leaflet-plugins/markercluster/style.css'`)
+    }
+    markdown += '## 📦 Import\n\n```ts\n' + lines.join('\n') + '\n```\n\n'
+    return markdown
 }
 
 function writeDemo(doc, markdown, pluginName) {

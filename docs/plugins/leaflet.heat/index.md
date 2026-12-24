@@ -1,10 +1,24 @@
 ---
-title: Leaflet.Hotline
+title: Leaflet.Heat
 ---
 
 # 🔌Leaflet.Heat
 
 A tiny, simple and fast Leaflet heatmap plugin. Uses simpleheat under the hood, additionally clustering points into a grid for performance.
+
+::: tip Requirements
+Install the optional peer dependencies for this plugin:
+
+```bash
+pnpm add leaflet.heat simpleheat
+```
+
+Then import from the dedicated subpath:
+
+```ts
+import { LHeatLayer } from '@maxel01/vue-leaflet-plugins/heat'
+```
+:::
 
 ## 🧩 Available Components
 

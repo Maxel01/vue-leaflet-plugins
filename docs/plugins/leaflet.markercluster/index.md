@@ -7,11 +7,20 @@ title: Leaflet.MarkerCluster
 Provides Beautiful Animated Marker Clustering functionality for Leaflet, a JS library for interactive maps.
 
 ::: tip Requirements
-Make sure to import the css file:
+Install the optional peer dependency for this plugin:
 
-```js
-import "@maxel01/vue-leaflet-plugins/dist/vue-leaflet-plugins.css"
+```bash
+pnpm add leaflet.markercluster
 ```
+
+Import the component and stylesheet from the dedicated subpath:
+
+```ts
+import { LMarkerClusterGroup } from '@maxel01/vue-leaflet-plugins/markercluster'
+import '@maxel01/vue-leaflet-plugins/markercluster/style.css'
+```
+
+The combined stylesheets `@maxel01/vue-leaflet-plugins/style.css` and `@maxel01/vue-leaflet-plugins/dist/vue-leaflet-plugins.css` remain supported as well.
 :::
 
 ## 🧩 Available Components

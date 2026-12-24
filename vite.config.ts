@@ -15,7 +15,21 @@ export default defineConfig({
     },
     build: {
         lib: {
-            entry: fileURLToPath(new URL('./src/plugins.ts', import.meta.url)),
+            entry: {
+                plugins: fileURLToPath(new URL('./src/plugins.ts', import.meta.url)),
+                'leaflet.donut/index': fileURLToPath(
+                    new URL('./src/leaflet.donut/index.ts', import.meta.url)
+                ),
+                'leaflet.heat/index': fileURLToPath(
+                    new URL('./src/leaflet.heat/index.ts', import.meta.url)
+                ),
+                'leaflet.hotline/index': fileURLToPath(
+                    new URL('./src/leaflet.hotline/index.ts', import.meta.url)
+                ),
+                'leaflet.markercluster/index': fileURLToPath(
+                    new URL('./src/leaflet.markercluster/index.ts', import.meta.url)
+                )
+            },
             formats: ['es', 'cjs'],
             fileName: (fmt, name) => `${name}.${fmt === 'es' ? 'js' : 'cjs'}`
         },

@@ -47,17 +47,32 @@ yarn add @maxel01/vue-leaflet-plugins @maxel01/vue-leaflet leaflet@^2.0.0-beta.1
 # or
 npm i @maxel01/vue-leaflet-plugins @maxel01/vue-leaflet leaflet@^2.0.0-beta.1
 ```
+
+### Optional Peer Dependencies per Plugin
+
+Only install the optional peer dependencies for the plugins you use:
+
+| Plugin | Subpath Export | Component | Optional Peer Dependencies | CSS Import |
+| --- | --- | --- | --- | --- |
+| Leaflet.Donut | `@maxel01/vue-leaflet-plugins/donut` | `LDonut` | None | None |
+| Leaflet.Heat | `@maxel01/vue-leaflet-plugins/heat` | `LHeatLayer` | `leaflet.heat`, `simpleheat` | None |
+| Leaflet.Hotline | `@maxel01/vue-leaflet-plugins/hotline` | `LHotline` | None | None |
+| Leaflet.MarkerCluster | `@maxel01/vue-leaflet-plugins/markercluster` | `LMarkerClusterGroup` | `leaflet.markercluster` | `@maxel01/vue-leaflet-plugins/markercluster/style.css` |
+
 ---
 
 ## 🧑‍💻 Usage
 
 See the [vue-leaflet-plugins-docs](https://maxel01.github.io/vue-leaflet-plugins/) for detailed examples.
+
+> 💡 **Recommended:** Import each component from its per-plugin subpath (`/donut`, `/heat`, `/hotline`, `/markercluster`) so bundlers and TypeScript only load the plugin and types you actually use — without requiring optional peer dependencies for other plugins. Root barrel imports (`import { LHotline } from '@maxel01/vue-leaflet-plugins'`) remain supported for backwards compatibility when the optional peer dependencies are installed.
+
 Here’s a quick start using the **Hotline plugin**:
 
 ```vue
 <script setup lang="ts">
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LHotline } from '@maxel01/vue-leaflet-plugins'
+import { LHotline } from '@maxel01/vue-leaflet-plugins/hotline'
 </script>
 
 <template>

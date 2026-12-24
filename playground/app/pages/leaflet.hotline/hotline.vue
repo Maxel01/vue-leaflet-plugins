@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LMap, LTileLayer } from '@maxel01/vue-leaflet'
-import { LHotline } from '@maxel01/vue-leaflet-plugins'
+import { LHotline } from '@maxel01/vue-leaflet-plugins/hotline'
 </script>
 
 <template>
