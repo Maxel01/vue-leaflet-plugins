@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@dist/vue-leaflet-plugins": "link:..",
-    "@maxel01/vue-leaflet": "1.0.0-beta.9",
+    "@maxel01/vue-leaflet": "1.0.0-beta.10",
     "@maxel01/vue-leaflet-plugins": "0.0.4",
     "leaflet": "^2.0.0-beta.1",
     "nuxt": "^4.7.0",
