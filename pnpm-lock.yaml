@@ -115,11 +115,11 @@ importers:
         specifier: link:..
         version: link:..
       '@maxel01/vue-leaflet':
-        specifier: 1.0.0-beta.9
-        version: 1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
+        specifier: 1.0.0-beta.10
+        version: 1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
       '@maxel01/vue-leaflet-plugins':
         specifier: 0.0.4
-        version: 0.0.4(@maxel01/vue-leaflet@1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
+        version: 0.0.4(@maxel01/vue-leaflet@1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
       leaflet:
         specifier: ^2.0.0-beta.1
         version: 2.0.0-beta.2
@@ -136,11 +136,11 @@ importers:
   playground-vue:
     dependencies:
       '@maxel01/vue-leaflet':
-        specifier: 1.0.0-beta.9
-        version: 1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
+        specifier: 1.0.0-beta.10
+        version: 1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
       '@maxel01/vue-leaflet-plugins':
         specifier: 0.0.4
-        version: 0.0.4(@maxel01/vue-leaflet@1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
+        version: 0.0.4(@maxel01/vue-leaflet@1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
       leaflet:
         specifier: ^2.0.0-beta.1
         version: 2.0.0-beta.2
@@ -855,12 +855,6 @@ packages:
     resolution: {integrity: sha512-k+TcB8Dpz67cS1312CW5YBUymDg2ZdjChE8ln7CFEK3S8Aim6Dc2JHeJOxibNH2T4GBvqh13x3BMAaJvOFeR/g==}
     peerDependencies:
       leaflet: ^2.0.0-beta.2
-      vue: ^3.5.0
-
-  '@maxel01/vue-leaflet@1.0.0-beta.9':
-    resolution: {integrity: sha512-Ia+OZs8wsX8TxBnVhzW55vcfrxp5N5saXYR38vWV3zo/+yYJw2JMS2aAGORO32Wd2hUIg576uUdRJ5NwHdx8/A==}
-    peerDependencies:
-      leaflet: ^2.0.0-beta.1
       vue: ^3.5.0
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -6191,20 +6185,15 @@ snapshots:
       - encoding
       - supports-color
 
-  '@maxel01/vue-leaflet-plugins@0.0.4(@maxel01/vue-leaflet@1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))':
+  '@maxel01/vue-leaflet-plugins@0.0.4(@maxel01/vue-leaflet@1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3)))(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@maxel01/vue-leaflet': 1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
+      '@maxel01/vue-leaflet': 1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))
       leaflet: 2.0.0-beta.2
       leaflet.markercluster: 1.5.3(leaflet@2.0.0-beta.2)
       simpleheat: 0.4.0
       vue: 3.5.46(typescript@6.0.3)
 
   '@maxel01/vue-leaflet@1.0.0-beta.10(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))':
-    dependencies:
-      leaflet: 2.0.0-beta.2
-      vue: 3.5.46(typescript@6.0.3)
-
-  '@maxel01/vue-leaflet@1.0.0-beta.9(leaflet@2.0.0-beta.2)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       leaflet: 2.0.0-beta.2
       vue: 3.5.46(typescript@6.0.3)
